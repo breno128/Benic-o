@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Convite de Aniversário</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(270deg, #ffcc00, #ff9900, #ff6600);
+  background-size: 600% 600%;
+  animation: fundoAnimado 8s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Fundo animado */
+@keyframes fundoAnimado {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Partículas */
+.particula {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+
+/* Envelope */
+.envelope {
+  width: 320px;
+  height: 420px;
+  background: linear-gradient(145deg, #ffffff, #f2f2f2);
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: 0.4s;
+  position: relative;
+}
+
+/* Brilho no card */
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: rotate(25deg);
+  animation: brilho 3s infinite;
+}
+
+@keyframes brilho {
+  0% {left: -50%;}
+  100% {left: 150%;}
+}
+
+.envelope:hover {
+  transform: scale(1.07);
+}
+
+/* Texto */
+.envelope h2 {
+  color: #333;
+  font-size: 20px;
+  z-index: 2;
+}
+
+/* Emoji grande */
+.emoji {
+  font-size: 50px;
+  animation: pular 1s infinite alternate;
+}
+
+@keyframes pular {
+  from {transform: translateY(0);}
+  to {transform: translateY(-10px);}
+}
+
+/* Botão abrir */
+.botaoAbrir {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #ff9900;
+  color: white;
+  border-radius: 25px;
+  font-weight: bold;
+  animation: pulsar 1.5s infinite;
+  z-index: 2;
+}
+
+@keyframes pulsar {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.1);}
+  100% {transform: scale(1);}
+}
+
+/* Convite */
+.convite {
+  position: absolute;
+  width: 90%;
+  max-width: 400px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 0.7s;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.convite img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Confetes */
+.confete {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: cair 3s linear infinite;
+}
+
+@keyframes cair {
+  0% {transform: translateY(-100vh) rotate(0);}
+  100% {transform: translateY(100vh) rotate(360deg);}
+}
+
+/* Botão WhatsApp */
+.botao {
+  position: absolute;
+  bottom: 20px;
+  background: #25D366;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  display: none;
+}
+
+.botao:hover {
+  background: #1ebe5d;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Partículas -->
+<script>
+for(let i=0;i<30;i++){
+  let p = document.createElement("div");
+  p.className="particula";
+  p.style.left = Math.random()*100+"vw";
+  p.style.animationDuration = (Math.random()*5+3)+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- Envelope -->
+<div class="envelope" onclick="abrirConvite()">
+  <div class="emoji">🚜🎉</div>
+  <h2>Convite Especial!</h2>
+  <div class="botaoAbrir">Clique para abrir</div>
+</div>
+
+<!-- Convite -->
+<div class="convite" id="convite">
+  <img src="1773969754657.png">
+</div>
+
+<!-- WhatsApp -->
+<a id="whats" class="botao" target="_blank">
+  📲 Confirmar presença
+</a>
+
+<script>
+function abrirConvite() {
+  document.querySelector(".envelope").style.display = "none";
+
+  let convite = document.getElementById("convite");
+  convite.classList.add("show");
+
+  document.getElementById("whats").style.display = "block";
+
+  document.getElementById("whats").href =
+  "https://wa.me/5599999999999?text=Vou%20confirmar%20presença%20no%20aniversário! 🎉";
+
+  criarConfetes();
+}
+
+function criarConfetes() {
+  for (let i = 0; i < 60; i++) {
+    let c = document.createElement("div");
+    c.classList.add("confete");
+    c.style.left = Math.random()*100+"vw";
+    c.style.background = cores();
+    c.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+  }
+}
+
+function cores() {
+  const cores = ["#ff0000","#00ff00","#0000ff","#ffff00","#ff00ff","#00ffff"];
+  return cores[Math.floor(Math.random()*cores.length)];
+}
+</script>
+
+</body>
+</html>
